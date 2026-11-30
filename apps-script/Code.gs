@@ -10,9 +10,13 @@
  * Payment screenshots are saved in a private Google Drive folder; the row links to the file.
  */
 const CONFIG = {
-  SHEET_NAME: 'Registrations',
+  SHEET_COURSE: 'Astronomy Course Registrations',                 // BKBCK-C-xx
+  SHEET_TRIP: 'Star Party Registrations',                         // BKBCK-S-xx (Star Party only)
+  OLD_SHEET_NAME: 'Registrations',                                // renamed to SHEET_COURSE automatically
   ROOT_FOLDER: 'Astronomy Course Registrations 2026-27',          // everything lives in this Drive folder
   SHEET_FOLDER: 'Registration Sheet',                              // the Google Sheet
+  COURSE_FOLDER: 'Astronomy Course',                               // > Acknowledgements, Payment Receipts
+  TRIP_FOLDER: 'Star Party',                                       // > Acknowledgements, Payment Receipts
   ACK_FOLDER: 'Acknowledgements',                                  // BKBCK-C-01_Name_Acknowledgement.pdf
   PAY_FOLDER: 'Payment Receipts',                                  // BKBCK-C-01_Name_Payment.jpg (UPI screenshots)
   OLD_FILES_FOLDER: 'Acknowledgements and Payment Screenshots',    // used before 30 Nov 2026; emptied by organiseFiles()
@@ -86,8 +90,7 @@ const FMT = (function () {
 })();
 
 function doGet(e) {
-  const sheet = getSheet_();
-  return json_({ ok: true, tripSeats: CONFIG.TRIP_SEATS, tripRegistered: countTrip_(sheet) });
+  return json_({ ok: true, tripSeats: CONFIG.TRIP_SEATS, tripRegistered: countTrip_(getSheet_('C')) + countTrip_(getSheet_('S')) });
 }
 
 function doPost(e) {
@@ -100,24 +103,25 @@ function doPost(e) {
     const err = validate_(d);
     if (err) return json_({ ok: false, error: err });
 
-    const sheet = getSheet_();
-    if (CONFIG.TRIP_SEATS > 0 && countTrip_(sheet) >= CONFIG.TRIP_SEATS)
+    const kind = d.programmes && d.programmes.course ? 'C' : 'S';
+    const sheet = getSheet_(kind);
+    if (CONFIG.TRIP_SEATS > 0 && countTrip_(getSheet_('C')) + countTrip_(getSheet_('S')) >= CONFIG.TRIP_SEATS)
       return json_({ ok: false, error: 'Sorry, all seats on the stargazing trip are now full.' });
 
     // the course package includes the trip, so every registration takes a trip seat
     d.programmes.trip = true;
     const amount = d.programmes.course ? CONFIG.FEE_COURSE : CONFIG.FEE_TRIP;
-    if (d.paymentMode === 'online' && utrUsed_(sheet, d.utr))
+    if (d.paymentMode === 'online' && (utrUsed_(getSheet_('C'), d.utr) || utrUsed_(getSheet_('S'), d.utr)))
       return json_({ ok: false, error: 'This UPI transaction ID has already been used for another registration.' });
 
-    const id = nextId_(d.programmes.course ? 'C' : 'S');
+    const id = nextId_(kind);
     let fileCell = '', fileName = '';
 
     if (d.paymentMode === 'online') {
       const bytes = Utilities.base64Decode(d.file.data);
       const ext = (d.file.name.match(/\.[A-Za-z0-9]+$/) || [''])[0].toLowerCase();
       fileName = id + '_' + safe_(d.fullName).replace(/\s+/g, '_') + '_Payment' + ext;
-      const file = payFolder_().createFile(Utilities.newBlob(bytes, d.file.type, fileName));
+      const file = payFolder_(kind).createFile(Utilities.newBlob(bytes, d.file.type, fileName));
       fileCell = '=HYPERLINK("' + file.getUrl() + '","' + fileName + '")';
     }
 
@@ -172,11 +176,16 @@ function validate_(d) {
   return '';
 }
 
-function getSheet_() {
+function getSheet_(kind) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sh = ss.getSheetByName(CONFIG.SHEET_NAME);
+  const name = kind === 'S' ? CONFIG.SHEET_TRIP : CONFIG.SHEET_COURSE;
+  let sh = ss.getSheetByName(name);
+  if (!sh && kind !== 'S') {
+    const old = ss.getSheetByName(CONFIG.OLD_SHEET_NAME);
+    if (old) { old.setName(name); sh = old; }
+  }
   if (!sh) {
-    sh = ss.insertSheet(CONFIG.SHEET_NAME);
+    sh = ss.insertSheet(name);
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#1F2A6B').setFontColor('#ffffff');
@@ -192,8 +201,49 @@ function rootFolder_() {
   const it = DriveApp.getFoldersByName(CONFIG.ROOT_FOLDER);
   return it.hasNext() ? it.next() : DriveApp.createFolder(CONFIG.ROOT_FOLDER);
 }
-function ackFolder_() { return childFolder_(rootFolder_(), CONFIG.ACK_FOLDER); }
-function payFolder_() { return childFolder_(rootFolder_(), CONFIG.PAY_FOLDER); }
+function programmeFolder_(kind) { return childFolder_(rootFolder_(), kind === 'S' ? CONFIG.TRIP_FOLDER : CONFIG.COURSE_FOLDER); }
+function ackFolder_(kind) { return childFolder_(programmeFolder_(kind), CONFIG.ACK_FOLDER); }
+function payFolder_(kind) { return childFolder_(programmeFolder_(kind), CONFIG.PAY_FOLDER); }
+const kindOf_ = name => /^BKBCK-S-/i.test(name) ? 'S' : 'C';
+
+/**
+ * Run from the editor (select splitByProgramme, then Run). Safe to run more than once:
+ * creates the "Star Party Registrations" tab, renames "Registrations" to "Astronomy Course Registrations",
+ * moves files from the shared "Acknowledgements" / "Payment Receipts" folders into
+ * "Astronomy Course" or "Star Party" by their ID, and trashes the emptied shared folders.
+ */
+function splitByProgramme() {
+  getSheet_('C'); getSheet_('S');
+  const root = rootFolder_();
+  [[CONFIG.ACK_FOLDER, ackFolder_], [CONFIG.PAY_FOLDER, payFolder_]].forEach(([name, dest]) => {
+    const it = root.getFoldersByName(name);
+    while (it.hasNext()) {
+      const old = it.next(), files = old.getFiles();
+      while (files.hasNext()) { const f = files.next(); f.moveTo(dest(kindOf_(f.getName()))); Logger.log('Moved ' + f.getName()); }
+      if (!old.getFiles().hasNext() && !old.getFolders().hasNext()) { old.setTrashed(true); Logger.log('Trashed empty folder ' + name); }
+    }
+  });
+  ackFolder_('C'); payFolder_('C'); ackFolder_('S'); payFolder_('S');
+}
+
+/**
+ * Run from the editor after acknowledgements have been remade: in each Acknowledgements folder,
+ * keeps only the newest file for each registration ID and moves older copies to the trash.
+ */
+function removeOldAcknowledgements() {
+  ['C', 'S'].forEach(kind => {
+    const newest = {}, files = ackFolder_(kind).getFiles(), all = [];
+    while (files.hasNext()) all.push(files.next());
+    all.forEach(f => {
+      const id = (f.getName().match(/^BKBCK-[CS]-\d+/) || [f.getName()])[0];
+      if (!newest[id] || f.getDateCreated() > newest[id].getDateCreated()) newest[id] = f;
+    });
+    all.forEach(f => {
+      const id = (f.getName().match(/^BKBCK-[CS]-\d+/) || [f.getName()])[0];
+      if (newest[id].getId() !== f.getId()) { f.setTrashed(true); Logger.log('Trashed older ' + f.getName()); }
+    });
+  });
+}
 
 /**
  * Run from the editor (select organiseFiles, then Run). Safe to run more than once:
@@ -201,7 +251,7 @@ function payFolder_() { return childFolder_(rootFolder_(), CONFIG.PAY_FOLDER); }
  * then moves the empty old folder to the trash. Sheet links keep working (files keep their IDs).
  */
 function organiseFiles() {
-  const root = rootFolder_(), ack = ackFolder_(), pay = payFolder_();
+  const root = rootFolder_(), ack = ackFolder_('C'), pay = payFolder_('C');
   const it = root.getFoldersByName(CONFIG.OLD_FILES_FOLDER);
   if (!it.hasNext()) { Logger.log('Nothing to move.'); return; }
   const old = it.next(), files = old.getFiles();
@@ -217,7 +267,8 @@ function organiseFiles() {
 // The acknowledgement PDF (sent by the website right after registering) is saved next to the
 // payment screenshot and linked in the sheet. Only the first copy for each ID is kept.
 function saveAck_(d) {
-  const sheet = getSheet_();
+  const kind = kindOf_(d.id || '');
+  const sheet = getSheet_(kind);
   const rows = sheet.getLastRow() - 1;
   if (rows <= 0 || !/^BKBCK-[CS]-\d+$/.test(d.id || '') || !d.file || !d.file.data) return json_({ ok: false, error: 'Not found.' });
   const ids = sheet.getRange(2, 1, rows, 1).getValues().map(r => String(r[0]));
@@ -228,7 +279,7 @@ function saveAck_(d) {
   if (d.file.data.length * 0.75 > 15 * 1024 * 1024) return json_({ ok: false, error: 'Too large.' });
   const name = sheet.getRange(row, HEADERS.indexOf('Full name') + 1).getValue();
   const fileName = d.id + '_' + String(name).replace(/\s+/g, '_') + '_Acknowledgement.pdf';
-  const file = ackFolder_().createFile(Utilities.newBlob(Utilities.base64Decode(d.file.data), 'application/pdf', fileName));
+  const file = ackFolder_(kind).createFile(Utilities.newBlob(Utilities.base64Decode(d.file.data), 'application/pdf', fileName));
   sheet.getRange(row, col).setFormula('=HYPERLINK("' + file.getUrl() + '","' + fileName + '")');
   return json_({ ok: true });
 }
@@ -241,10 +292,12 @@ function saveAck_(d) {
 function adminSetup() {
   const root = rootFolder_();
   DriveApp.getFileById(SpreadsheetApp.getActiveSpreadsheet().getId()).moveTo(childFolder_(root, CONFIG.SHEET_FOLDER));
-  ackFolder_(); payFolder_();
-  const sheet = getSheet_();
-  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#1F2A6B').setFontColor('#ffffff');
-  if (sheet.getLastRow() > 1) sheet.deleteRows(2, sheet.getLastRow() - 1);   // test registrations
+  ackFolder_('C'); payFolder_('C'); ackFolder_('S'); payFolder_('S');
+  ['C', 'S'].forEach(kind => {
+    const sheet = getSheet_(kind);
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#1F2A6B').setFontColor('#ffffff');
+    if (sheet.getLastRow() > 1) sheet.deleteRows(2, sheet.getLastRow() - 1);   // test registrations
+  });
   const props = PropertiesService.getScriptProperties();
   ['LAST_ID', 'LAST_ID_C', 'LAST_ID_S'].forEach(k => props.deleteProperty(k));
   Logger.log('Done. Folder: ' + root.getUrl());
