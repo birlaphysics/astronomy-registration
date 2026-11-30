@@ -237,7 +237,7 @@
     const mode = form.paymentMode.value;
     if (!mode) { errs.push("Choose a payment method: online (UPI) or cash."); $('[data-error="paymentMode"]').textContent = "Choose a payment method."; }
     if (mode === "online") {
-      if (!/^\d{12}$/.test(v("utr"))) bad("utr", "Enter the 12-digit UPI transaction ID (UTR) from your payment app.");
+      if (v("utr").replace(/\s/g, "").length < 4) bad("utr", "Enter the transaction ID from your payment app.");
       const f = $("#screenshot").files[0];
       if (!f) bad("screenshot", "Upload a screenshot of your UPI payment (PNG, JPG or PDF).");
       else if (fileProblem(f)) bad("screenshot", fileProblem(f));
@@ -276,7 +276,7 @@
       programmes: { course: isCourse(), trip: true }, amount: total(),
       guardianName: teacher ? "" : FMT.name(val("guardianName")), guardianPhone: teacher ? "" : FMT.digits(val("guardianPhone")), medical: FMT.sentence(val("medical")),
       paymentMode: form.paymentMode.value,
-      utr: online ? FMT.digits(val("utr")) : "", payerName: online ? FMT.name(val("payerName")) : "",
+      utr: online ? val("utr").replace(/\s+/g, "") : "",   // any format: UTR, UPI ref no. or app transaction ID payerName: online ? FMT.name(val("payerName")) : "",
       screenshotName: "", submittedAt: nowText(), test: TEST
     };
     const submitBtn = $("#submitBtn");

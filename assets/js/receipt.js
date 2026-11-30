@@ -96,7 +96,7 @@
       : "Date: " + cfg.trip.date + ". ") + "Travel: bus from college"]);
     if (d.medical) rows.push(["Medical notes", d.medical]);
     if (d.paymentMode === "online") {
-      rows.push(["UPI transaction ID", d.utr + (d.payerName ? "   (paid from: " + d.payerName + ")" : "")]);
+      rows.push(["Transaction ID", d.utr + (d.payerName ? "   (paid from: " + d.payerName + ")" : "")]);
       rows.push(["Payment screenshot", (d.screenshotName || "-") + " (kept separately)"]);
     } else {
       rows.push(["Pay at", cfg.cash.place]);
@@ -128,7 +128,7 @@
     doc.setTextColor(25, 30, 50); doc.setFont("helvetica", "normal"); doc.setFontSize(10);
     const oy = y + 12;
     if (d.paymentMode === "online") {
-      doc.rect(M + 3, oy - 3.4, 4, 4); doc.text("Online transaction verified (UTR " + d.utr + ", " + rs(d.amount) + ")", M + 9.5, oy);
+      doc.rect(M + 3, oy - 3.4, 4, 4); doc.text("Online transaction verified (Txn ID " + d.utr + ", " + rs(d.amount) + ")", M + 9.5, oy);
       doc.text("Receipt No.: ______________", M + 3, oy + 7.5);
       doc.text("Date: ____ / ____ / ________", M + 70, oy + 7.5);
       doc.text("Verified by (name): ______________________", M + 3, oy + 15);
@@ -186,7 +186,7 @@
       ["Registration ID", d.id], ["Name", d.fullName],
       ["Programme", programmesShort(d.programmes)],
       ["Amount", rs(d.amount) + (d.paymentMode === "online" ? " (UPI)" : " (cash)")],
-      ["UTR", d.paymentMode === "online" ? d.utr : "-"],
+      ["Txn ID", d.paymentMode === "online" ? d.utr : "-"],
       ["Receipt No.", "________________"],
     ];
     const top = y, valW = 58;
