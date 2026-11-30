@@ -26,7 +26,7 @@ window.SITE_CONFIG = {
 
   course: {
     title: "Astronomy Course: Sky, Time and Telescopes",
-    start: "To be announced",
+    start: "Saturday, 5th December, 2026 (time will be shared)",
     schedule: "Weekly classroom sessions of about 90 minutes, plus observing nights and a hands-on telescope workshop",
     venue: "Department of Physics, B. K. Birla College, Kalyan"
   },
