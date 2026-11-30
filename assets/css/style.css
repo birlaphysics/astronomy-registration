@@ -252,3 +252,11 @@ legend { font-weight: 700; font-size: 18px; color: var(--indigo); padding: 0 8px
 @media (max-width: 680px) { .pamphlet-wrap { grid-template-columns: 1fr; } .pamphlet-thumb { max-width: 320px; margin: 0 auto; } }
 
 .qr-wait { font-size: 14px; font-weight: 600; color: var(--indigo); line-height: 1.4; }
+
+.upi-apps { margin: 10px 0 6px; }
+.upi-apps-title { margin: 0 0 6px; font-weight: 600; font-size: 14px; }
+.upi-app-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.upi-app { display: block; text-align: center; padding: 10px 8px; border-radius: 10px; border: 2px solid var(--teal); color: var(--teal); font-weight: 700; font-size: 14px; text-decoration: none; background: #fff; }
+.upi-app:active { background: var(--teal); color: #fff; }
+.upi-app[hidden] { display: none; }
+#qrSave { display: inline-block; margin: 4px 0 8px; font-size: 14px; }

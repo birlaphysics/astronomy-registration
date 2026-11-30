@@ -356,7 +356,17 @@
             <div class="qr-info">
               <p class="pay-amount">Pay <b>&#8377;<span class="amount-now">0</span></b></p>
               <p id="upiLine" class="upi-line"></p>
-              <a id="upiButton" class="btn btn-teal" href="#" hidden>Open UPI app and pay</a>
+              <div id="upiApps" class="upi-apps" hidden>
+                <p class="upi-apps-title">Pay with your UPI app:</p>
+                <div class="upi-app-row">
+                  <a class="upi-app" data-app="gpay" href="#">Google Pay</a>
+                  <a class="upi-app" data-app="phonepe" href="#">PhonePe</a>
+                  <a class="upi-app" data-app="paytm" href="#">Paytm</a>
+                  <a class="upi-app" data-app="other" href="#">Other UPI app</a>
+                </div>
+                <p class="tiny">If the app does not open or the payment fails, save the QR code and scan it from your gallery in the UPI app.</p>
+              </div>
+              <a id="qrSave" class="link-btn" href="#" download="UPI_QR_Astronomy_Registration.gif" hidden>&#11015; Save QR code image</a>
               <p class="tiny">Scan with any UPI app. After paying, note the 12-digit UTR / Transaction ID and take a screenshot.</p>
             </div>
           </div>
