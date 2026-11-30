@@ -92,7 +92,7 @@
     ];
     if (d.programmes.course) rows.push(["Certificate", "Given after attending the lectures and appearing for the exam"]);
     if (d.role !== "Teacher") rows.push(["Parent / Guardian", d.guardianName + ", " + d.guardianPhone + " (emergency contact)"]);
-    rows.push(["Star Party", (d.programmes.course ? "Included. Date and venue will be announced; fill them in on the consent form. "
+    rows.push(["Star Party", (d.programmes.course ? "Included. Tentatively " + cfg.trip.date.replace(" (Tentative)", "") + ", near Tansa Dam, with a visit to Tansa Dam. "
       : "Date: " + cfg.trip.date + ". ") + "Travel: bus from college"]);
     if (d.medical) rows.push(["Medical notes", d.medical]);
     if (d.paymentMode === "online") {

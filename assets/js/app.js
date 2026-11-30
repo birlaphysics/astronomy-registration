@@ -164,7 +164,7 @@
       set("email", "riya.sharma@example.com");
       form.querySelector("input[name=role][value=student]").checked = true;
       form.querySelector("input[name=collegeType][value=inhouse]").checked = true;
-      set("classYear", "FY BSc"); set("department", "Physics"); set("studentId", "BKB2026-0421"); set("city", "Kalyan West");
+      set("classYear", "FY"); set("department", "BSc Physics"); set("studentId", "BKB2026-0421"); set("city", "Kalyan West");
       set("guardianName", "Sunil Sharma"); set("guardianPhone", "9123456780");
       form.querySelector("input[name=paymentMode][value=online]").checked = true;
       update();
@@ -202,7 +202,7 @@
     if (!form.role.value) { errs.push("Choose whether you are a student or a teacher."); $('[data-error="role"]').textContent = "Choose one."; }
     if (!form.collegeType.value) { errs.push("Choose whether you are from B. K. Birla College or from another college."); $('[data-error="collegeType"]').textContent = "Choose one."; }
     if (form.collegeType.value === "outside" && v("collegeName").length < 3) bad("collegeName", "Enter the name of your college.");
-    if (!isTeacher() && !v("classYear")) bad("classYear", "Enter your Class / Year.");
+    if (!isTeacher() && !v("classYear")) bad("classYear", "Select your Class / Year.");
     if (!v("department")) bad("department", "Enter your Department / Stream.");
     if (!v("city")) bad("city", "Enter your city or area.");
     if (!isTeacher()) {

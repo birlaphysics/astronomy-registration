@@ -33,9 +33,9 @@ window.SITE_CONFIG = {
 
   trip: {
     title: "Star Party Near Tansa",
-    date: "To be announced",
-    place: "Atma Malik Institute of Technology & Research, Mohili-Aghai, Shahapur (Thane district) (Tentative)",
-    mapUrl: "https://share.google/LEMSChtrACBpUne1e",
+    date: "9th January, 2027 (Tentative)",
+    place: "Near Tansa Dam, Shahapur (Thane district) (Tentative)",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Tansa+Dam",
     reporting: "Reporting time at the college will be shared on WhatsApp"
   },
 

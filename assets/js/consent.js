@@ -59,7 +59,7 @@
     doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(25, 30, 50);
     const para = "I, ____________________________________ (Parent / Guardian), give my consent for my ward " + d.fullName +
       " to take part in the Star Party organised by the Department of Physics, B. K. Birla College of Arts, Science & Commerce, Kalyan, " +
-      "including the night spent outdoors at the observing site and travel to and from the site by bus from the college. " +
+      "including the visit to Tansa Dam, the night spent outdoors at the observing site, and travel to and from the site by bus from the college. " +
       "My ward and I have read and agree to the following:";
     const pl = doc.splitTextToSize(para, CW);
     doc.text(pl, M, y); y += pl.length * 4.6 + 2;
@@ -68,6 +68,7 @@
       "My ward will follow all rules and instructions laid down by the teachers and organisers, stay with the group at all times, and will not leave the group or the site without permission.",
       "My ward will not take part in any activity that could harm himself / herself or anyone else, and will not cause any mishap. Alcohol, tobacco and drugs are strictly not allowed, and no one may go near the water's edge.",
       "The college and the organisers are not responsible for the loss of, or damage to, jewellery, cash, mobile phones or any other personal belongings. Valuables should not be brought on the trip.",
+      "Guitars and other non-electric musical instruments may be brought at the owner's own risk. The college is not responsible for the safety of any instrument.",
       "The organisers will take reasonable care of all participants. The college and the organisers are not liable for any mishap, injury or loss that results from my ward not following the rules and instructions.",
       "In a medical emergency the organisers may give first aid or take my ward to the nearest medical facility, and will inform me. Medical conditions / allergies: " + (d.medical || "none declared") + ".",
       "The fee is not refundable once paid.",
