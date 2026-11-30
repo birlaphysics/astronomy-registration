@@ -13,7 +13,9 @@ const CONFIG = {
   SHEET_NAME: 'Registrations',
   ROOT_FOLDER: 'Astronomy Course Registrations 2026-27',          // everything lives in this Drive folder
   SHEET_FOLDER: 'Registration Sheet',                              // the Google Sheet
-  FILES_FOLDER: 'Acknowledgements and Payment Screenshots',        // BKBCK-C-01_Name_Acknowledgement.pdf + _Payment.jpg
+  ACK_FOLDER: 'Acknowledgements',                                  // BKBCK-C-01_Name_Acknowledgement.pdf
+  PAY_FOLDER: 'Payment Receipts',                                  // BKBCK-C-01_Name_Payment.jpg (UPI screenshots)
+  OLD_FILES_FOLDER: 'Acknowledgements and Payment Screenshots',    // used before 30 Nov 2026; emptied by organiseFiles()
   ID_PREFIX: 'BKBCK-',   // BKBCK-C-01 (Astronomy Course), BKBCK-S-01 (Star Party / Stargazing only)
   TRIP_OPEN: true,       // set to true when Star Party only registrations open
   FEE_COURSE: 1000,   // course package, stargazing trip included
@@ -115,7 +117,7 @@ function doPost(e) {
       const bytes = Utilities.base64Decode(d.file.data);
       const ext = (d.file.name.match(/\.[A-Za-z0-9]+$/) || [''])[0].toLowerCase();
       fileName = id + '_' + safe_(d.fullName).replace(/\s+/g, '_') + '_Payment' + ext;
-      const file = getFolder_().createFile(Utilities.newBlob(bytes, d.file.type, fileName));
+      const file = payFolder_().createFile(Utilities.newBlob(bytes, d.file.type, fileName));
       fileCell = '=HYPERLINK("' + file.getUrl() + '","' + fileName + '")';
     }
 
@@ -189,7 +191,27 @@ function rootFolder_() {
   const it = DriveApp.getFoldersByName(CONFIG.ROOT_FOLDER);
   return it.hasNext() ? it.next() : DriveApp.createFolder(CONFIG.ROOT_FOLDER);
 }
-function getFolder_() { return childFolder_(rootFolder_(), CONFIG.FILES_FOLDER); }
+function ackFolder_() { return childFolder_(rootFolder_(), CONFIG.ACK_FOLDER); }
+function payFolder_() { return childFolder_(rootFolder_(), CONFIG.PAY_FOLDER); }
+
+/**
+ * Run from the editor (select organiseFiles, then Run). Safe to run more than once:
+ * moves files from the old combined folder into "Acknowledgements" and "Payment Receipts",
+ * then moves the empty old folder to the trash. Sheet links keep working (files keep their IDs).
+ */
+function organiseFiles() {
+  const root = rootFolder_(), ack = ackFolder_(), pay = payFolder_();
+  const it = root.getFoldersByName(CONFIG.OLD_FILES_FOLDER);
+  if (!it.hasNext()) { Logger.log('Nothing to move.'); return; }
+  const old = it.next(), files = old.getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    const to = /_Acknowledgement\.pdf$/i.test(f.getName()) ? ack : pay;
+    f.moveTo(to);
+    Logger.log('Moved ' + f.getName() + ' to ' + to.getName());
+  }
+  if (!old.getFiles().hasNext() && !old.getFolders().hasNext()) { old.setTrashed(true); Logger.log('Old folder moved to trash.'); }
+}
 
 // The acknowledgement PDF (sent by the website right after registering) is saved next to the
 // payment screenshot and linked in the sheet. Only the first copy for each ID is kept.
@@ -205,7 +227,7 @@ function saveAck_(d) {
   if (d.file.data.length * 0.75 > 15 * 1024 * 1024) return json_({ ok: false, error: 'Too large.' });
   const name = sheet.getRange(row, HEADERS.indexOf('Full name') + 1).getValue();
   const fileName = d.id + '_' + String(name).replace(/\s+/g, '_') + '_Acknowledgement.pdf';
-  const file = getFolder_().createFile(Utilities.newBlob(Utilities.base64Decode(d.file.data), 'application/pdf', fileName));
+  const file = ackFolder_().createFile(Utilities.newBlob(Utilities.base64Decode(d.file.data), 'application/pdf', fileName));
   sheet.getRange(row, col).setFormula('=HYPERLINK("' + file.getUrl() + '","' + fileName + '")');
   return json_({ ok: true });
 }
@@ -218,7 +240,7 @@ function saveAck_(d) {
 function adminSetup() {
   const root = rootFolder_();
   DriveApp.getFileById(SpreadsheetApp.getActiveSpreadsheet().getId()).moveTo(childFolder_(root, CONFIG.SHEET_FOLDER));
-  getFolder_();
+  ackFolder_(); payFolder_();
   const sheet = getSheet_();
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#1F2A6B').setFontColor('#ffffff');
   if (sheet.getLastRow() > 1) sheet.deleteRows(2, sheet.getLastRow() - 1);   // test registrations
