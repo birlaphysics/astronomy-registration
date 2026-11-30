@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
   minAge: 16,
 
   // which registrations are open right now (the Star Party opens later)
-  registrationOpen: { course: true, trip: false },                              // minimum age; under 18 needs guardian consent
+  registrationOpen: { course: true, trip: true },                              // minimum age; under 18 needs guardian consent
 
   course: {
     title: "Astronomy Course: Sky, Time and Telescopes",

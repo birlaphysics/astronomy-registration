@@ -15,7 +15,7 @@ const CONFIG = {
   SHEET_FOLDER: 'Registration Sheet',                              // the Google Sheet
   FILES_FOLDER: 'Acknowledgements and Payment Screenshots',        // BKBCK-C-01_Name_Acknowledgement.pdf + _Payment.jpg
   ID_PREFIX: 'BKBCK-',   // BKBCK-C-01 (Astronomy Course), BKBCK-S-01 (Star Party / Stargazing only)
-  TRIP_OPEN: false,      // set to true when Star Party only registrations open
+  TRIP_OPEN: true,       // set to true when Star Party only registrations open
   FEE_COURSE: 1000,   // course package, stargazing trip included
   FEE_TRIP: 1000,     // stargazing trip only
   TRIP_SEATS: 0,      // 0 = no limit; set a number to close registration automatically
