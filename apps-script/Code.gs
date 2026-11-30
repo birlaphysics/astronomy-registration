@@ -146,7 +146,8 @@ function formatAll_(d) {
   d.email = FMT.lower(d.email);
   d.studentId = FMT.upper(d.studentId);
   d.medical = FMT.sentence(d.medical);
-  ['phone', 'guardianPhone', 'utr', 'age'].forEach(k => d[k] = FMT.digits(d[k]));
+  ['phone', 'guardianPhone', 'age'].forEach(k => d[k] = FMT.digits(d[k]));
+  d.utr = String(d.utr || '').replace(/\s+/g, '').slice(0, 60);   // any format: UTR, UPI ref no. or app transaction ID
 }
 
 function validate_(d) {
@@ -163,7 +164,7 @@ function validate_(d) {
   if (!teacher && (!d.guardianName || !phone.test(d.guardianPhone || ''))) return 'Parent or guardian name and mobile are needed.';
   if (d.paymentMode !== 'online' && d.paymentMode !== 'cash') return 'Choose a payment method.';
   if (d.paymentMode === 'online') {
-    if (!/^\d{12}$/.test(d.utr || '')) return 'The UPI transaction ID must be 12 digits.';
+    if ((d.utr || '').length < 4) return 'Enter the transaction ID from your payment app.';
     if (!d.file || !d.file.data) return 'The payment screenshot is missing.';
     if (!/\.(png|jpe?g|webp|heic|heif|pdf)$/i.test(d.file.name || '')) return 'The screenshot must be a PNG, JPG, WEBP, HEIC or PDF file.';
     if (d.file.data.length * 0.75 > CONFIG.MAX_FILE_MB * 1024 * 1024) return 'The screenshot is larger than ' + CONFIG.MAX_FILE_MB + ' MB.';
@@ -271,7 +272,8 @@ function utrUsed_(sheet, utr) {
   const rows = sheet.getLastRow() - 1;
   if (rows <= 0 || !utr) return false;
   const col = HEADERS.indexOf('UPI transaction ID') + 1;
-  return sheet.getRange(2, col, rows, 1).getValues().some(r => String(r[0]).replace(/\D/g, '') === utr);
+  const key = String(utr).toUpperCase();
+  return sheet.getRange(2, col, rows, 1).getValues().some(r => String(r[0]).replace(/\s+/g, '').toUpperCase() === key);
 }
 
 // stop text from being read as a spreadsheet formula
