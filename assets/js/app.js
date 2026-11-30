@@ -63,6 +63,13 @@
   }
   function drawPayQR(amount) {
     const holder = $("#qrHolder");
+    // no programme chosen yet: never show a QR code or UPI link for Rs 0
+    if (!(amount > 0)) {
+      holder.innerHTML = '<span class="qr-wait">Choose your programme in step 1 to see the QR code.</span>';
+      $("#upiLine").textContent = "";
+      $("#upiButton").hidden = true;
+      return;
+    }
     if (cfg.upi.id) {
       const q = qrcode(0, "M"); q.addData(upiUri(amount)); q.make();
       holder.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
@@ -81,6 +88,9 @@
     const t = total();
     $("#totalAmount").textContent = t.toLocaleString("en-IN");
     $$(".amount-now").forEach(e => e.textContent = t.toLocaleString("en-IN"));
+    // hide "Pay Rs 0" until a programme is chosen
+    $$(".pay-amount, .with-amount").forEach(e => e.hidden = !t);
+    $$(".no-amount").forEach(e => e.hidden = !!t);
     $("#comboNote").hidden = !isCourse();
     $("#certNote").hidden = !isCourse();
     $("#collegeNameField").hidden = form.collegeType.value !== "outside";

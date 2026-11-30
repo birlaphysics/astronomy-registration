@@ -250,3 +250,5 @@ legend { font-weight: 700; font-size: 18px; color: var(--indigo); padding: 0 8px
 .pamphlet-thumb img { width: 100%; display: block; border-radius: 10px; box-shadow: 0 10px 30px rgba(15,20,60,.25); }
 .pamphlet-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 @media (max-width: 680px) { .pamphlet-wrap { grid-template-columns: 1fr; } .pamphlet-thumb { max-width: 320px; margin: 0 auto; } }
+
+.qr-wait { font-size: 14px; font-weight: 600; color: var(--indigo); line-height: 1.4; }
