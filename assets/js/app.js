@@ -84,7 +84,8 @@
         other: "upi://pay?" + qs
       };
       $$(".upi-app").forEach(a => { a.href = links[a.dataset.app]; a.hidden = a.dataset.app === "other" && ios; });
-      $("#upiApps").hidden = !(android || ios);
+      // phones, and narrow screens (such as a browser's mobile view)
+      $("#upiApps").hidden = !(android || ios || window.matchMedia("(max-width: 820px)").matches);
       // the QR code as an image, so it can be scanned from the gallery on the same phone
       const save = $("#qrSave"); save.href = q.createDataURL(8, 4); save.hidden = false;
     } else if (cfg.upi.qrImage) {
