@@ -41,7 +41,7 @@ window.SITE_CONFIG = {
 
   cash: {
     place: "Department of Physics, B. K. Birla College, Kalyan",
-    timing: "Monday to Saturday, 10:00 AM to 4:00 PM (college working days)",
+    timing: "Monday to Saturday, 9:00 AM to 3:00 PM (college working days)",
     note: "Pay the fee at the Physics Department office and get this acknowledgement signed by the clerk."
   },
 
