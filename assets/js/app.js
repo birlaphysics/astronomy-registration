@@ -20,6 +20,13 @@
   const c = cfg.contact;
   if (c.name || c.phone || c.email)
     $("#contactLine").innerHTML = "Contact: " + [c.name, c.phone && `<a href="tel:${c.phone.replace(/\s/g, "")}">${c.phone}</a>`, c.email && `<a href="mailto:${c.email}">${c.email}</a>`].filter(Boolean).join(" &middot; ");
+  // contacts for queries
+  const co = cfg.coordinators, tel = p => `<a href="tel:${p.replace(/\s/g, "")}">${p}</a>`;
+  if (co) {
+    const t = co.teacher;
+    $("#teacherContact").innerHTML = `<p class="contact-name">${t.name}</p><p class="contact-role">${t.role}</p><p>${tel(t.phone)}</p>`;
+    $("#studentContacts").innerHTML = co.students.map(s => `<li><span>${s.name}</span>${tel(s.phone)}</li>`).join("");
+  }
   if (TEST) $("#testBanner").hidden = false;
   // Star Party only: closed until registrations open (set registrationOpen.trip in config.js)
   const TRIP_OPEN = !(cfg.registrationOpen && cfg.registrationOpen.trip === false);

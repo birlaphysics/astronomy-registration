@@ -268,3 +268,16 @@ legend { font-weight: 700; font-size: 18px; color: var(--indigo); padding: 0 8px
 .upi-steps li { margin-bottom: 4px; }
 .upi-id-copy { font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; }
 #qrSave.btn { display: inline-block; margin: 4px 0 10px; text-decoration: none; }
+
+/* contacts */
+.section-contact { padding-top: 40px; padding-bottom: 40px; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+.contact-card { background: var(--mist, #f3f5fb); border-radius: 14px; padding: 16px 18px; }
+.contact-card h4 { margin: 0 0 8px; color: var(--indigo); }
+.contact-card p { margin: 2px 0; }
+.contact-name { font-weight: 700; }
+.contact-role { color: var(--slate); font-size: 14px; }
+.contact-card a { color: var(--teal); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.contact-list { margin: 0; padding-left: 20px; }
+.contact-list li { margin: 4px 0; }
+.contact-list li span { display: inline-block; min-width: 150px; }

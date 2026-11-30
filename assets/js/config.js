@@ -64,8 +64,19 @@ window.SITE_CONFIG = {
   submitWithinDays: 7,
 
   contact: {
-    name: "",          // e.g. "Coordinator name"
-    phone: "",         // e.g. "+91 9XXXXXXXXX"
+    name: "Mr. Vaibhav Yenare",
+    phone: "+91 93263 90671",
     email: ""
+  },
+
+  // shown on the website under "Contact for queries"
+  coordinators: {
+    teacher: { name: "Mr. Vaibhav Yenare", role: "Asst. Prof., B. K. Birla College", phone: "+91 93263 90671" },
+    students: [
+      { name: "Shravani Pawar", phone: "+91 89287 47879" },
+      { name: "Om Shelke", phone: "+91 98236 14647" },
+      { name: "Samruddhi Vadnere", phone: "+91 93726 75182" },
+      { name: "Divya Sahane", phone: "+91 99204 60442" }
+    ]
   }
 };

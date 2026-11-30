@@ -165,6 +165,12 @@
       doc.text(lines, M, y); y += lines.length * 4.1 + 0.8;
     });
 
+    const tc = cfg.coordinators && cfg.coordinators.teacher;
+    if (tc) {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(0, 0, 0);
+      doc.text("For queries: " + tc.name + " (Teacher Co-ordinator), " + tc.phone, M, y + 1); y += 5;
+    }
+
     // student's copy needs about 50 mm at the bottom of the page; if the details above are
     // too long, it goes on a new page instead of running off the edge
     let cut = Math.max(y + 3, 232);

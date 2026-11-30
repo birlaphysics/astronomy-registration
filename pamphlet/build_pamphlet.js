@@ -3,7 +3,7 @@
      node build_pamphlet.js "https://USERNAME.github.io/astronomy-registration/" "19th December, 2026" "Contact: Name, 9XXXXXXXXX" [google-maps-link]
    Needs Google Chrome installed (used to turn the page into PDF / PNG). */
 const fs = require("fs"), path = require("path"), vm = require("vm"), { execFileSync } = require("child_process");
-const [url = "https://birlaphysics.github.io/astronomy-registration/", date = "9th January, 2027 (Tentative)", contact = "", mapUrl = "https://www.google.com/maps/search/?api=1&query=Tansa+Dam"] = process.argv.slice(2);
+const [url = "https://birlaphysics.github.io/astronomy-registration/", date = "9th January, 2027 (Tentative)", contact = "Queries: Mr. Vaibhav Yenare, +91 93263 90671", mapUrl = "https://www.google.com/maps/search/?api=1&query=Tansa+Dam"] = process.argv.slice(2);
 const here = __dirname;
 
 // QR code as SVG, using the same qrcode-generator library as the website
