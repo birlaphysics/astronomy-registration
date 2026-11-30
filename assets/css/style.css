@@ -263,3 +263,8 @@ legend { font-weight: 700; font-size: 18px; color: var(--indigo); padding: 0 8px
 
 .qr-holder:has(img) { width: 220px; height: auto; padding: 0; border: 0; background: none; }
 .qr-holder:has(img) img { height: auto; border-radius: 12px; }
+
+.upi-steps { margin: 0 0 8px; padding-left: 20px; font-size: 14px; line-height: 1.45; }
+.upi-steps li { margin-bottom: 4px; }
+.upi-id-copy { font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; }
+#qrSave.btn { display: inline-block; margin: 4px 0 10px; text-decoration: none; }

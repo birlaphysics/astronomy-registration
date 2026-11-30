@@ -77,17 +77,10 @@
       holder.innerHTML = useImage ? `<img src="${cfg.upi.qrImage}" alt="Google Pay UPI QR code for Rs ${amount}">`
         : q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
       $("#upiLine").innerHTML = "Pay to: <b>" + cfg.upi.payeeName + "</b><br>UPI ID: " + cfg.upi.id;
-      // buttons that open a chosen UPI app with the amount filled in (phones only)
+      // UPI apps block person-to-person payments opened from a website link, so on a phone
+      // we ask people to scan the saved QR from their gallery or pay to the UPI ID instead
       const android = /Android/i.test(navigator.userAgent), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-      const qs = (useImage && cfg.upi.qrUri ? cfg.upi.qrUri : upiUri(amount)).split("?")[1];
-      const links = {
-        gpay: (ios ? "gpay://upi/pay?" : "tez://upi/pay?") + qs,
-        phonepe: "phonepe://pay?" + qs,
-        paytm: "paytmmp://pay?" + qs,
-        other: "upi://pay?" + qs
-      };
-      $$(".upi-app").forEach(a => { a.href = links[a.dataset.app]; a.hidden = a.dataset.app === "other" && ios; });
-      // phones, and narrow screens (such as a browser's mobile view)
+      $("#upiIdText").textContent = cfg.upi.id;
       $("#upiApps").hidden = !(android || ios || window.matchMedia("(max-width: 820px)").matches);
       // the QR code as an image, so it can be scanned from the gallery on the same phone
       const save = $("#qrSave"); save.href = useImage ? cfg.upi.qrImage : q.createDataURL(8, 4); save.hidden = false;
@@ -147,6 +140,11 @@
     if (f.size > MAX_FILE) return "The file is larger than 5 MB. Please upload a smaller screenshot.";
     return "";
   }
+
+  $("#copyUpi").addEventListener("click", () => {
+    const b = $("#copyUpi"), done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(cfg.upi.id).then(done, done); else done();
+  });
 
   /* ---------- upload zone: drag and drop ---------- */
   const dz = $(".dropzone");
