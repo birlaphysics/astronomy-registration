@@ -260,3 +260,6 @@ legend { font-weight: 700; font-size: 18px; color: var(--indigo); padding: 0 8px
 .upi-app:active { background: var(--teal); color: #fff; }
 .upi-app[hidden] { display: none; }
 #qrSave { display: inline-block; margin: 4px 0 8px; font-size: 14px; }
+
+.qr-holder:has(img) { width: 220px; height: auto; padding: 0; border: 0; background: none; }
+.qr-holder:has(img) img { height: auto; border-radius: 12px; }

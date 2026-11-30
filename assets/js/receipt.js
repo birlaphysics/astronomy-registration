@@ -97,7 +97,7 @@
     if (d.medical) rows.push(["Medical notes", d.medical]);
     if (d.paymentMode === "online") {
       rows.push(["UPI transaction ID", d.utr + (d.payerName ? "   (paid from: " + d.payerName + ")" : "")]);
-      rows.push(["Screenshot uploaded", d.screenshotName || "-"]);
+      rows.push(["Payment screenshot", (d.screenshotName || "-") + " (kept separately)"]);
     } else {
       rows.push(["Pay at", cfg.cash.place]);
     }
@@ -160,54 +160,54 @@
       steps[0] = steps[0].replace("PARENTAL CONSENT FORM signed", "PARENTAL CONSENT FORM (the last page of this PDF) signed");
       steps.push("Until both the acknowledgement and the signed consent form are submitted, your registration is NOT complete.");
     }
-    // course registrants: WhatsApp group QR beside the steps
-    const wa = d.programmes.course ? cfg.whatsappGroup : cfg.starPartyGroup;
-    const showWa = !!(wa && wa.url && d.paymentMode === "online");
-    if (showWa) steps.push((d.programmes.course ? "Join the course WhatsApp group for class updates" : "Join the Star Party WhatsApp group for updates")
-      + ": scan the QR code on the right or open " + wa.url);
-    const stepsTop = y, stepW = showWa ? CW - 30 : CW;
     steps.forEach((s, i) => {
-      const lines = doc.splitTextToSize((i + 1) + ". " + s, stepW);
+      const lines = doc.splitTextToSize((i + 1) + ". " + s, CW);
       doc.text(lines, M, y); y += lines.length * 4.1 + 0.8;
     });
-    if (showWa) {
-      const qs = 24, qx = W - M - qs, qy = stepsTop - 6;
-      drawQR(doc, wa.url, qx, qy, qs);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(0, 0, 0);
-      doc.text("WhatsApp group", qx + qs / 2, qy + qs + 3, { align: "center" });
-      y = Math.max(y, qy + qs + 5);
-    }
 
-    // cut line
-    y = Math.max(y + 3, 230);
+    // student's copy needs about 50 mm at the bottom of the page; if the details above are
+    // too long, it goes on a new page instead of running off the edge
+    let cut = Math.max(y + 3, 232);
+    if (cut > 240) { doc.addPage(); cut = 20; }
+    y = cut;
     doc.setLineDashPattern([1.5, 1.5], 0); doc.setDrawColor(...SLATE); doc.setLineWidth(0.3);
     doc.line(M, y, W - M, y); doc.setLineDashPattern([], 0);
     doc.setFontSize(8); doc.setTextColor(...SLATE);
     doc.text("cut here - student's copy", W / 2, y - 1.5, { align: "center" });
     y += 5;
 
-    // student's copy
+    // student's copy (kept by the student): details, WhatsApp group QR, signature and stamp box
     doc.setFillColor(...BAR); doc.setDrawColor(0, 0, 0); doc.rect(M, y, CW, 6.5, "FD");
     doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(0, 0, 0);
     doc.text("STUDENT'S COPY  |  Department of Physics, B. K. Birla College, Kalyan", M + 3, y + 4.5);
     y += 11;
-    doc.setTextColor(25, 30, 50); doc.setFontSize(9.5);
+    doc.setTextColor(25, 30, 50); doc.setFontSize(9.2);
     const sc = [
       ["Registration ID", d.id], ["Name", d.fullName],
       ["Programme", programmesShort(d.programmes)],
-      ["Amount", rs(d.amount) + (d.paymentMode === "online" ? "  (UPI, UTR " + d.utr + ")" : "  (cash)")],
-      ["Receipt No.", "____________________"],
+      ["Amount", rs(d.amount) + (d.paymentMode === "online" ? " (UPI)" : " (cash)")],
+      ["UTR", d.paymentMode === "online" ? d.utr : "-"],
+      ["Receipt No.", "________________"],
     ];
-    const top = y;
+    const top = y, valW = 58;
     sc.forEach(r => {
       doc.setFont("helvetica", "bold"); doc.text(r[0] + ":", M + 2, y);
-      doc.setFont("helvetica", "normal"); doc.text(doc.splitTextToSize(r[1], 82)[0], M + 30, y);
-      y += 5.4;
+      doc.setFont("helvetica", "normal"); doc.text(doc.splitTextToSize(String(r[1]), valW)[0], M + 29, y);
+      y += 5.1;
     });
+    // WhatsApp group QR (course group for course registrants, Star Party group for Star Party only)
+    const wa = d.programmes.course ? cfg.whatsappGroup : cfg.starPartyGroup;
+    if (wa && wa.url) {
+      const qs = 24, qx = M + 29 + valW + 4, qy = top - 4;
+      drawQR(doc, wa.url, qx, qy, qs);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(0, 0, 0);
+      doc.text(d.programmes.course ? "Scan to join the course" : "Scan to join the Star Party", qx + qs / 2, qy + qs + 2.6, { align: "center" });
+      doc.text("WhatsApp group", qx + qs / 2, qy + qs + 5.4, { align: "center" });
+    }
     // signature and stamp box
-    const bw = 56, bx = W - M - bw, by = top - 4, bh = 27;
+    const bw = 52, bx = W - M - bw, by = top - 4, bh = 31;
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.rect(bx, by, bw, bh);
-    doc.setFontSize(8); doc.setTextColor(...SLATE);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...SLATE);
     doc.text(d.paymentMode === "online" ? "Payment verified" : "Fee received", bx + bw / 2, by + 4, { align: "center" });
     doc.text("Sign & stamp of " + (d.paymentMode === "online" ? "verifying staff" : "Clerk"), bx + bw / 2, by + bh - 2.5, { align: "center" });
 
@@ -228,28 +228,6 @@
     };
     footer();
 
-    // page 2: the uploaded payment screenshot, so the office can check it against the UTR
-    if (d.paymentMode === "online" && d.screenshotImage) {
-      doc.addPage();
-      doc.setFillColor(...BAR); doc.setDrawColor(0, 0, 0); doc.rect(M, 14, CW, 8, "FD");
-      doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(0, 0, 0);
-      doc.text("ATTACHMENT: UPI PAYMENT SCREENSHOT", M + 3, 19.5);
-      doc.text(d.id, W - M - 3, 19.5, { align: "right" });
-      doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(25, 30, 50);
-      doc.text("Name: " + d.fullName + "     UTR: " + d.utr + "     Amount: " + rs(d.amount) + "     File: " + (d.screenshotName || "-"), M, 29);
-      const im = d.screenshotImage, maxW = CW, maxH = 240;
-      const k = Math.min(maxW / im.w, maxH / im.h);
-      const iw = im.w * k, ih = im.h * k;
-      doc.setDrawColor(...LINE); doc.rect((W - iw) / 2 - 1, 35 - 1, iw + 2, ih + 2);
-      doc.addImage(im.data, "JPEG", (W - iw) / 2, 35, iw, ih);
-      if (d.test) {
-        if (doc.GState) doc.setGState(new doc.GState({ opacity: 0.18 }));
-        doc.setTextColor(120, 120, 120); doc.setFont("helvetica", "bold"); doc.setFontSize(54);
-        doc.text("TEST ONLY", W / 2, 160, { align: "center", angle: 30 });
-        if (doc.GState) doc.setGState(new doc.GState({ opacity: 1 }));
-      }
-      footer();
-    }
     return doc;
   };
 })();

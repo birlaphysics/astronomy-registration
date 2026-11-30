@@ -70,13 +70,16 @@
       $("#upiApps").hidden = true; $("#qrSave").hidden = true;
       return;
     }
+    // use the Google Pay QR image as given when it is for this amount
+    const useImage = cfg.upi.qrImage && cfg.upi.qrAmount === amount;
     if (cfg.upi.id) {
       const q = qrcode(0, "M"); q.addData(upiUri(amount)); q.make();
-      holder.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+      holder.innerHTML = useImage ? `<img src="${cfg.upi.qrImage}" alt="Google Pay UPI QR code for Rs ${amount}">`
+        : q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
       $("#upiLine").innerHTML = "Pay to: <b>" + cfg.upi.payeeName + "</b><br>UPI ID: " + cfg.upi.id;
       // buttons that open a chosen UPI app with the amount filled in (phones only)
       const android = /Android/i.test(navigator.userAgent), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-      const qs = upiUri(amount).split("?")[1];
+      const qs = (useImage && cfg.upi.qrUri ? cfg.upi.qrUri : upiUri(amount)).split("?")[1];
       const links = {
         gpay: (ios ? "gpay://upi/pay?" : "tez://upi/pay?") + qs,
         phonepe: "phonepe://pay?" + qs,
@@ -87,7 +90,8 @@
       // phones, and narrow screens (such as a browser's mobile view)
       $("#upiApps").hidden = !(android || ios || window.matchMedia("(max-width: 820px)").matches);
       // the QR code as an image, so it can be scanned from the gallery on the same phone
-      const save = $("#qrSave"); save.href = q.createDataURL(8, 4); save.hidden = false;
+      const save = $("#qrSave"); save.href = useImage ? cfg.upi.qrImage : q.createDataURL(8, 4); save.hidden = false;
+      save.setAttribute("download", useImage ? "UPI_QR_Rs" + amount + ".png" : "UPI_QR_Astronomy_Registration.gif");
     } else if (cfg.upi.qrImage) {
       holder.innerHTML = `<img src="${cfg.upi.qrImage}" alt="UPI QR code">`;
       $("#upiLine").textContent = "Enter the amount shown above in your UPI app.";

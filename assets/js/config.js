@@ -14,7 +14,11 @@ window.SITE_CONFIG = {
   upi: {
     id: "vaibhavyenare3716-1@oksbi",
     payeeName: "Vaibhav Yenare",
-    qrImage: ""
+    // Google Pay QR for Rs 1,000, shown exactly as given (cropped, not changed)
+    qrImage: "assets/img/upi-qr.png",
+    qrAmount: 1000,
+    // the exact payment link inside that QR (used by the UPI app buttons)
+    qrUri: "upi://pay?pa=vaibhavyenare3716-1@oksbi&pn=Vaibhav%20Yenare&am=1000.00&cu=INR&aid=uGICAgIDD8cXkBw"
   },
 
   // Rs. The course package already includes the stargazing trip; the trip can also be taken on its own.
