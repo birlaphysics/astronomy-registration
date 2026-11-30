@@ -50,6 +50,11 @@ window.SITE_CONFIG = {
     name: "BKBCK Astronomy Certificate Course - 2026-27",
     url: "https://chat.whatsapp.com/LZm8DtittVtBi0JoHMf2Fa"
   },
+  // WhatsApp group shown to Star Party only registrants
+  starPartyGroup: {
+    name: "BKBCK Star Party 2026 - 27",
+    url: "https://chat.whatsapp.com/FBjBiLIKct9AO9xMOThv4V"
+  },
 
   // Submit the printed acknowledgement at the Physics Department within this many days
   submitWithinDays: 7,

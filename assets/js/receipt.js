@@ -161,8 +161,10 @@
       steps.push("Until both the acknowledgement and the signed consent form are submitted, your registration is NOT complete.");
     }
     // course registrants: WhatsApp group QR beside the steps
-    const wa = cfg.whatsappGroup, showWa = !!(wa && wa.url && d.programmes.course && d.paymentMode === "online");
-    if (showWa) steps.push("Join the course WhatsApp group for class updates: scan the QR code on the right or open " + wa.url);
+    const wa = d.programmes.course ? cfg.whatsappGroup : cfg.starPartyGroup;
+    const showWa = !!(wa && wa.url && d.paymentMode === "online");
+    if (showWa) steps.push((d.programmes.course ? "Join the course WhatsApp group for class updates" : "Join the Star Party WhatsApp group for updates")
+      + ": scan the QR code on the right or open " + wa.url);
     const stepsTop = y, stepW = showWa ? CW - 30 : CW;
     steps.forEach((s, i) => {
       const lines = doc.splitTextToSize((i + 1) + ". " + s, stepW);

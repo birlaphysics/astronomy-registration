@@ -380,14 +380,15 @@
     } catch (_) {}
   }
 
-  /* ---------- course WhatsApp group (course registrants only) ---------- */
-  const wa = cfg.whatsappGroup;
+  /* ---------- WhatsApp group: course group for course registrants, Star Party group for Star Party only ---------- */
+  const groupFor = d => (d && d.programmes && d.programmes.course) ? cfg.whatsappGroup : cfg.starPartyGroup;
   function showWhatsApp(data) {
-    const course = !!(wa && wa.url && data.programmes && data.programmes.course);
+    const wa = groupFor(data), has = !!(wa && wa.url);
     // the group link is given only once the fee is paid: online payers now, cash payers at the office
-    const on = course && data.paymentMode === "online";
+    const on = has && data.paymentMode === "online";
     $("#waBlock").hidden = !on;
-    $("#waCash").hidden = !(course && data.paymentMode === "cash");
+    $("#waCash").hidden = !(has && data.paymentMode === "cash");
+    $("#waTitle").textContent = data.programmes.course ? "Join the course WhatsApp group" : "Join the Star Party WhatsApp group";
     if (!on) return;
     $("#waName").textContent = wa.name;
     $("#waLink").href = wa.url;
@@ -407,7 +408,8 @@
     $("#prevDownload").onclick = () => { makeDocs(prev); docs.ack.save(docs.ackName); };
     $("#prevConsent").onclick = () => { makeDocs(prev); if (docs.consent) docs.consent.save(docs.consentName); };
     $("#prevConsentWrap").hidden = true;   // the consent form is inside the acknowledgement PDF
-    if (wa && wa.url && prev.programmes && prev.programmes.course && prev.paymentMode === "online") { $("#prevWa").href = wa.url; $("#prevWaWrap").hidden = false; }
+    const pg = groupFor(prev);
+    if (pg && pg.url && prev.paymentMode === "online") { $("#prevWa").href = pg.url; $("#prevWaWrap").hidden = false; }
   }
   showPrevious();
   update();
