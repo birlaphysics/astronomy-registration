@@ -244,3 +244,9 @@ legend { font-weight: 700; font-size: 18px; color: var(--indigo); padding: 0 8px
 .btn.done { background: var(--teal-soft); color: var(--tealdark, #006064); }
 .map-link { display: inline-block; margin-top: 6px; color: var(--gold); font-weight: 600; text-decoration: none; }
 .map-link:hover { text-decoration: underline; }
+
+/* pamphlet */
+.pamphlet-wrap { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 32px; align-items: center; }
+.pamphlet-thumb img { width: 100%; display: block; border-radius: 10px; box-shadow: 0 10px 30px rgba(15,20,60,.25); }
+.pamphlet-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+@media (max-width: 680px) { .pamphlet-wrap { grid-template-columns: 1fr; } .pamphlet-thumb { max-width: 320px; margin: 0 auto; } }
