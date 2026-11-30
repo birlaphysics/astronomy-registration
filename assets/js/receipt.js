@@ -34,7 +34,7 @@
 
     // letterhead
     if (logoDataUrl) {
-      const lw = 136, lh = lw * 183 / 1043;
+      const lw = 120, lh = lw * 183 / 1043;
       doc.addImage(logoDataUrl, "JPEG", (W - lw) / 2, y, lw, lh);
       y += lh + 2;
     } else {
@@ -106,7 +106,7 @@
     doc.setFontSize(10);
     rows.forEach((r, i) => {
       const val = doc.splitTextToSize(String(r[1] || "-"), CW - labelW - 4);
-      const h = Math.max(5.5, 4.4 * val.length + 1.4);
+      const h = Math.max(5.1, 4.2 * val.length + 1.0);
       if (i % 2 === 0) { doc.setFillColor(244, 244, 244); doc.rect(M, y, CW, h, "F"); }
       doc.setFont("helvetica", "bold"); doc.setTextColor(...SLATE);
       doc.text(r[0], M + 3, y + 4.3);
@@ -118,7 +118,7 @@
     y += 5;
 
     // office use box
-    const boxH = 34;
+    const boxH = 29;
     doc.setDrawColor(...INDIGO); doc.setLineWidth(0.5);
     doc.rect(M, y, CW, boxH);
     doc.setFillColor(...BAR); doc.rect(M, y, CW, 6.5, "FD");
@@ -126,22 +126,22 @@
     doc.text("FOR OFFICE USE ONLY", M + 3, y + 4.5);
     doc.text(d.paymentMode === "online" ? "Online payment verification" : "Cash payment", W - M - 3, y + 4.5, { align: "right" });
     doc.setTextColor(25, 30, 50); doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-    const oy = y + 13;
+    const oy = y + 12;
     if (d.paymentMode === "online") {
       doc.rect(M + 3, oy - 3.4, 4, 4); doc.text("Online transaction verified (UTR " + d.utr + ", " + rs(d.amount) + ")", M + 9.5, oy);
-      doc.text("Receipt No.: ______________", M + 3, oy + 9);
-      doc.text("Date: ____ / ____ / ________", M + 70, oy + 9);
-      doc.text("Verified by (name): ______________________", M + 3, oy + 18);
+      doc.text("Receipt No.: ______________", M + 3, oy + 7.5);
+      doc.text("Date: ____ / ____ / ________", M + 70, oy + 7.5);
+      doc.text("Verified by (name): ______________________", M + 3, oy + 15);
     } else {
       doc.text("Amount received: Rs. ______________", M + 3, oy);
-      doc.text("Receipt No.: ______________", M + 3, oy + 9);
-      doc.text("Date: ____ / ____ / ________", M + 70, oy + 9);
-      doc.text("Received by (name): ______________________", M + 3, oy + 18);
+      doc.text("Receipt No.: ______________", M + 3, oy + 7.5);
+      doc.text("Date: ____ / ____ / ________", M + 70, oy + 7.5);
+      doc.text("Received by (name): ______________________", M + 3, oy + 15);
     }
     doc.line(W - M - 50, y + boxH - 7, W - M - 4, y + boxH - 7);
     doc.setFontSize(8.5); doc.setTextColor(...SLATE);
     doc.text(d.paymentMode === "online" ? "Signature of verifying staff & stamp" : "Signature of Clerk & stamp", W - M - 27, y + boxH - 3, { align: "center" });
-    y += boxH + 5;
+    y += boxH + 4;
 
     // instructions
     doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...INDIGO);
@@ -168,7 +168,7 @@
     // student's copy needs about 50 mm at the bottom of the page; if the details above are
     // too long, it goes on a new page instead of running off the edge
     let cut = Math.max(y + 3, 232);
-    if (cut > 240) { doc.addPage(); cut = 20; }
+    if (cut > 245) { doc.addPage(); cut = 20; }
     y = cut;
     doc.setLineDashPattern([1.5, 1.5], 0); doc.setDrawColor(...SLATE); doc.setLineWidth(0.3);
     doc.line(M, y, W - M, y); doc.setLineDashPattern([], 0);
