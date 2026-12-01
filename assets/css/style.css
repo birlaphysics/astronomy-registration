@@ -283,4 +283,4 @@ legend { font-weight: 700; font-size: 18px; color: var(--indigo); padding: 0 8px
 .contact-list li span { display: inline-block; min-width: 150px; }
 
 .contact-card .contact-role { margin: 0 0 8px; }
-.contact-list li span { min-width: 175px; }
+.contact-list li span { min-width: 200px; margin-right: 8px; }
