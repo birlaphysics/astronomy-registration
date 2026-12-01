@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202611301441">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612011140">
 </head>
 <body>
 
@@ -39,9 +39,9 @@
   <div class="wrap hero-content">
     <p class="eyebrow">Department of Physics &middot; B. K. Birla College, Kalyan</p>
     <h1>Look up. Learn the sky.</h1>
-    <p class="lead">An <strong>Astronomy Course</strong> open to all students and teachers, and the <strong>Star Party Near Tansa</strong>: start your New Year amongst the stars, tentatively on 9th January, 2027. The course package includes the Star Party. <b>Registrations are now open for both.</b> Course registrations will also be taken after the course starts.</p>
+    <p class="lead">An <strong>Astronomy Course</strong> open to all students and teachers, and the <strong>Star Party Near Tansa</strong>: start your New Year amongst the stars, tentatively on 9th January, 2027. The course carries <b>2 credits</b>, added directly to your marksheet, and includes the Star Party. <b>Registrations are now open for both.</b> Course registrations will also be taken after the course starts.</p>
     <div class="hero-cards">
-      <a href="#course" class="hero-pill combo"><span class="pill-icon">&#9733;</span><span><b>Astronomy Course (incl. Star Party)</b><small>&#8377;<span data-fee="course"></span> &middot; Registrations open</small></span></a>
+      <a href="#course" class="hero-pill combo"><span class="pill-icon">&#9733;</span><span><b>Astronomy Course (incl. Star Party)</b><small>&#8377;<span data-fee="course"></span> &middot; 2 credits &middot; Registrations open</small></span></a>
       <a href="#trip" class="hero-pill"><span class="pill-icon">&#10022;</span><span><b>Star Party only</b><small>&#8377;<span data-fee="trip"></span> &middot; Registrations open</small></span></a>
     </div>
     <a href="#register" class="btn btn-gold">Register now</a>
@@ -66,6 +66,7 @@
 
     <div class="facts">
       <div><span>Open to</span><b>All students and teachers</b></div>
+      <div><span>Credits</span><b>2 credits<br><small style="font-weight:500">Reflected directly on your marksheet</small></b></div>
       <div><span>Starts</span><b><span data-text="course.start"></span><br><small style="font-weight:500">Registrations will also be taken after the course starts</small></b></div>
       <div><span>Format</span><b data-text="course.schedule"></b></div>
       <div><span>Venue</span><b data-text="course.venue"></b></div>
@@ -119,7 +120,7 @@
     </div>
 
     <div class="cert-card">
-      <b>Certificate:</b> to receive the course certificate you must attend the lectures and appear for the final exam.
+      <b>2 credits and certificate:</b> the course carries 2 credits, reflected directly on your marksheet. To earn the credits and the course certificate you must attend the lectures and appear for the final exam.
     </div>
 
     <div class="includes">
@@ -127,6 +128,7 @@
       <div><b>Assignments</b><span>Picture quizzes, sky puzzles and simple calculations, with feedback</span></div>
       <div><b>Observing projects</b><span>A Moon diary, a shadow-stick experiment and a constellation hunt</span></div>
       <div><b>Star Party</b><span>The Star Party Near Tansa is part of the course package, at no extra cost</span></div>
+      <div><b>2 credits</b><span>Reflected directly on your marksheet</span></div>
       <div><b>Certificate</b><span>Given after attending the lectures and appearing for the exam</span></div>
     </div>
   </div>
@@ -190,7 +192,7 @@
     <h2>Choose your option</h2>
     <div class="price-grid">
       <div class="price featured"><span class="tag">Registrations open</span><h4>Astronomy Course (incl. Star Party)</h4><p class="amount">&#8377;<span data-fee="course"></span></p>
-        <ul class="price-list"><li>Full course: lectures, notes, assignments and observing nights</li><li><b>Star Party included</b> (tentatively 9th January, 2027)</li><li>Certificate after attending the lectures and appearing for the exam</li></ul></div>
+        <ul class="price-list"><li>Full course: lectures, notes, assignments and observing nights</li><li><b>Star Party included</b> (tentatively 9th January, 2027)</li><li><b>2 credits</b>, reflected directly on your marksheet</li><li>Certificate after attending the lectures and appearing for the exam</li></ul></div>
       <div class="price"><span class="tag">Registrations open</span><h4>Star Party only</h4><p class="amount">&#8377;<span data-fee="trip"></span></p>
         <ul class="price-list"><li>Visit to Tansa Dam, evening snacks and <b>dinner included</b></li><li>Stargazing with professional astronomers</li><li>Astronomy quiz, night games and music</li></ul></div>
     </div>
@@ -244,7 +246,7 @@
         <div class="choice-grid">
           <label class="choice">
             <input type="radio" name="programme" value="course" id="optCourse">
-            <span class="choice-card"><b>Astronomy Course (incl. Star Party)</b><small>&#8377;<span data-fee="course"></span> &middot; Registrations open</small></span>
+            <span class="choice-card"><b>Astronomy Course (incl. Star Party)</b><small>&#8377;<span data-fee="course"></span> &middot; 2 credits &middot; Registrations open</small></span>
           </label>
           <label class="choice" id="tripChoice">
             <input type="radio" name="programme" value="trip" id="optTrip">
@@ -253,7 +255,7 @@
         </div>
         <p class="total-line">Total fee: <b>&#8377;<span id="totalAmount">0</span></b> <span id="comboNote" hidden>(Star Party included)</span></p>
         <p class="field-error" data-error="programme"></p>
-        <p id="certNote" class="tiny" hidden>Course certificate: you must attend the lectures and appear for the final exam.</p>
+        <p id="certNote" class="tiny" hidden>2 credits (reflected directly on your marksheet) and the course certificate: you must attend the lectures and appear for the final exam.</p>
       </fieldset>
 
       <fieldset>
@@ -399,7 +401,7 @@
         <label class="check"><input type="checkbox" name="agreeInfo"> The information above is correct. <em>*</em></label>
         <label class="check"><input type="checkbox" name="agreeConduct"> I will follow the rules laid down by the teachers and organisers, stay with the group, and will not do anything that could harm myself or anyone else or cause any mishap. <em>*</em></label>
         <label class="check"><input type="checkbox" name="agreeLiability"> I understand that the college and the organisers are not responsible for the loss of or damage to jewellery, cash, phones, musical instruments or any other belongings, or for any mishap caused by not following instructions. <em>*</em></label>
-        <label class="check"><input type="checkbox" name="agreeRules"> I understand that the fee is not refundable once paid, and that the course certificate needs attendance at the lectures and appearing for the exam. <em>*</em></label>
+        <label class="check"><input type="checkbox" name="agreeRules"> I understand that the fee is not refundable once paid, and that the 2 credits and the course certificate need attendance at the lectures and appearing for the exam. <em>*</em></label>
         <label class="check"><input type="checkbox" name="agreeAck"> <span class="only-consent">I will bring the printed acknowledgement and the parental consent form signed by my parent or guardian to the Physics Department within <span data-text="submitWithinDays"></span> days. Until both are submitted, I am not registered for the Star Party.</span><span class="no-consent" hidden>I will bring the printed acknowledgement to the Physics Department within <span data-text="submitWithinDays"></span> days to collect my receipt.</span> <em>*</em></label>
       </fieldset>
 
@@ -467,10 +469,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="assets/js/config.js?v=202611301441"></script>
-<script src="assets/js/format.js?v=202611301441"></script>
-<script src="assets/js/receipt.js?v=202611301441"></script>
-<script src="assets/js/consent.js?v=202611301441"></script>
-<script src="assets/js/app.js?v=202611301441"></script>
+<script src="assets/js/config.js?v=202612011140"></script>
+<script src="assets/js/format.js?v=202612011140"></script>
+<script src="assets/js/receipt.js?v=202612011140"></script>
+<script src="assets/js/consent.js?v=202612011140"></script>
+<script src="assets/js/app.js?v=202612011140"></script>
 </body>
 </html>
