@@ -64,19 +64,25 @@ window.SITE_CONFIG = {
   submitWithinDays: 7,
 
   contact: {
-    name: "Mr. Vaibhav Yenare",
-    phone: "+91 93263 90671",
+    name: "",
+    phone: "",         // not shown on the website
     email: ""
   },
 
   // shown on the website under "Contact for queries"
   coordinators: {
-    teacher: { name: "Mr. Vaibhav Yenare", role: "Asst. Prof., B. K. Birla College", phone: "+91 93263 90671" },
-    students: [
-      { name: "Shravani Pawar", phone: "+91 89287 47879" },
-      { name: "Om Shelke", phone: "+91 98236 14647" },
-      { name: "Samruddhi Vadnere", phone: "+91 93726 75182" },
-      { name: "Divya Sahane", phone: "+91 99204 60442" }
+    // course instructor: shown on the website without a phone number;
+    // the phone is used only on the acknowledgement PDF ("For queries" line)
+    teacher: { name: "Mr. Vaibhav Yenare", role: "Asst. Prof., Department of Physics, B. K. Birla College", phone: "+91 93263 90671" },
+    course: [
+      { name: "Ms. Shravani Pawar", phone: "+91 89287 47879" },
+      { name: "Mr. Om Shelke", phone: "+91 98236 14647" },
+      { name: "Ms. Divya Sahane", phone: "+91 99204 60442" }
+    ],
+    trip: [
+      { name: "Mr. Daksh Shettigar", phone: "+91 98201 22133" },
+      { name: "Mr. Mohit Mahajan", phone: "+91 81694 74540" },
+      { name: "Ms. Samruddhi Vadnere", phone: "+91 93726 75182" }
     ]
   }
 };

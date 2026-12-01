@@ -23,9 +23,9 @@
   // contacts for queries
   const co = cfg.coordinators, tel = p => `<a href="tel:${p.replace(/\s/g, "")}">${p}</a>`;
   if (co) {
-    const t = co.teacher;
-    $("#teacherContact").innerHTML = `<p class="contact-name">${t.name}</p><p class="contact-role">${t.role}</p><p>${tel(t.phone)}</p>`;
-    $("#studentContacts").innerHTML = co.students.map(s => `<li><span>${s.name}</span>${tel(s.phone)}</li>`).join("");
+    const list = arr => (arr || []).map(s => `<li><span>${s.name}</span>${tel(s.phone)}</li>`).join("");
+    $("#courseContacts").innerHTML = list(co.course);
+    $("#tripContacts").innerHTML = list(co.trip);
   }
   if (TEST) $("#testBanner").hidden = false;
   // Star Party only: closed until registrations open (set registrationOpen.trip in config.js)
