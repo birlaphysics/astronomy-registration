@@ -90,7 +90,9 @@
       ["City / Area", d.city],
       ["Programme", programmesText(d.programmes)],
     ];
-    if (d.programmes.course) rows.push(["Credits / Certificate", "2 credits, reflected directly on the marksheet. Certificate after attending the lectures and appearing for the exam"]);
+    if (d.programmes.course) rows.push(d.collegeType === "In-house" && d.role !== "Teacher"
+      ? ["Credits / Certificate", "2 credits (B. K. Birla College student), reflected directly on the marksheet. Certificate after attending the lectures and appearing for the exam"]
+      : ["Certificate", "Given after attending the lectures and appearing for the exam (credits are for B. K. Birla College students only)"]);
     if (d.role !== "Teacher") rows.push(["Parent / Guardian", d.guardianName + ", " + d.guardianPhone + " (emergency contact)"]);
     rows.push(["Star Party", (d.programmes.course ? "Included. Tentatively " + cfg.trip.date.replace(" (Tentative)", "") + ", near Tansa Dam, with a visit to Tansa Dam. Dinner included. "
       : "Date: " + cfg.trip.date + ". ") + "Travel: bus from college"]);
