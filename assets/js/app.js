@@ -111,7 +111,13 @@
     $("#certNote").hidden = !isCourse();
     $("#collegeNameField").hidden = form.collegeType.value !== "outside";
     $("#classYearField").hidden = isTeacher();
+    const outside = form.collegeType.value === "outside";
+    const studentId = form.elements.studentId;
     $("#studentIdField").hidden = isTeacher();
+    $("#studentIdLabel").textContent = outside ? "Roll No" : "Student ID";
+    studentId.placeholder = outside ? "Enter your college roll number" : "As on your college ID card";
+    studentId.required = !isTeacher();
+    studentId.disabled = isTeacher();
     $("#guardianFields").hidden = isTeacher();
     showConsent(form, !isTeacher());
     const mode = form.paymentMode.value;
@@ -233,6 +239,9 @@
     if (!form.role.value) { errs.push("Choose whether you are a student or a teacher."); $('[data-error="role"]').textContent = "Choose one."; }
     if (!form.collegeType.value) { errs.push("Choose whether you are from B. K. Birla College or from another college."); $('[data-error="collegeType"]').textContent = "Choose one."; }
     if (form.collegeType.value === "outside" && v("collegeName").length < 3) bad("collegeName", "Enter the name of your college.");
+    if (!isTeacher() && !v("studentId")) {
+      bad("studentId", form.collegeType.value === "outside" ? "Enter your college roll number." : "Enter your Birla College Student ID.");
+    }
     if (!isTeacher() && !v("classYear")) bad("classYear", "Select your Class / Year.");
     if (!v("department")) bad("department", "Enter your Department / Stream.");
     if (!v("city")) bad("city", "Enter your city or area.");
@@ -301,6 +310,12 @@
         // text/plain avoids a CORS pre-flight request, which Apps Script cannot answer
         const res = await fetch(cfg.appsScriptUrl, { method: "POST", body: JSON.stringify(payload) });
         const out = await res.json();
+        if (out.code === "DUPLICATE_STUDENT_ID") {
+          box.textContent = out.error;
+          box.hidden = false;
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
         if (!out.ok) throw new Error(out.error || "The registration could not be saved.");
         data.id = out.id; data.submittedAt = out.submittedAt || data.submittedAt; data.screenshotName = out.fileName || (f ? f.name : "");
       }

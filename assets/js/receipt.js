@@ -86,7 +86,7 @@
       ["Email", d.email],
       ["College", (d.collegeType === "In-house" ? "In-house: " : "Outside: ") + d.institution],
       d.role === "Teacher" ? ["Role / Department", "Teacher, " + d.department]
-        : ["Class / Department", d.classYear + ", " + d.department + (d.studentId ? "   (Student ID: " + d.studentId + ")" : "")],
+        : ["Class / Department", d.classYear + ", " + d.department + (d.studentId ? "   (" + (d.collegeType === "Outside" ? "Roll No: " : "Student ID: ") + d.studentId + ")" : "")],
       ["City / Area", d.city],
       ["Programme", programmesText(d.programmes)],
     ];

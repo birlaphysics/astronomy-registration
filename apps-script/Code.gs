@@ -105,6 +105,14 @@ function doPost(e) {
 
     const kind = d.programmes && d.programmes.course ? 'C' : 'S';
     const sheet = getSheet_(kind);
+    if (d.role !== 'Teacher' && d.collegeType === 'In-house' &&
+        ['C', 'S'].some(k => birlaStudentIdUsed_(getSheet_(k), d.studentId))) {
+      return json_({
+        ok: false,
+        code: 'DUPLICATE_STUDENT_ID',
+        error: 'This Birla College Student ID is already registered. Please visit the Department of Physics to make changes to your existing registration.'
+      });
+    }
     if (CONFIG.TRIP_SEATS > 0 && countTrip_(getSheet_('C')) + countTrip_(getSheet_('S')) >= CONFIG.TRIP_SEATS)
       return json_({ ok: false, error: 'Sorry, all seats on the stargazing trip are now full.' });
 
@@ -128,7 +136,7 @@ function doPost(e) {
     const submittedAt = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd MMM yyyy, hh:mm a');
     sheet.appendRow([
       id, submittedAt, d.role === 'Teacher' ? 'Teacher' : 'Student', safe_(d.fullName), d.age, safe_(d.gender), "'" + d.phone, safe_(d.email),
-      safe_(d.collegeType), safe_(d.institution), safe_(d.classYear), safe_(d.department), safe_(d.studentId), safe_(d.city),
+      safe_(d.collegeType), safe_(d.institution), safe_(d.classYear), safe_(d.department), (d.studentId ? "'" + d.studentId : ''), safe_(d.city),
       d.programmes.course ? 'Yes' : '', 'Yes', amount,
       d.paymentMode === 'online' ? 'Online (UPI)' : 'Cash', d.utr ? "'" + d.utr : '', safe_(d.payerName), fileCell, '',
       safe_(d.guardianName), d.guardianPhone ? "'" + d.guardianPhone : '', safe_(d.medical),
@@ -148,7 +156,7 @@ function formatAll_(d) {
   if (d.collegeType !== 'In-house') d.institution = FMT.title(d.institution);
   d.classYear = FMT.classYear(d.classYear);
   d.email = FMT.lower(d.email);
-  d.studentId = FMT.upper(d.studentId);
+  d.studentId = d.role === 'Teacher' ? '' : FMT.upper(d.studentId);
   d.medical = FMT.sentence(d.medical);
   ['phone', 'guardianPhone', 'age'].forEach(k => d[k] = FMT.digits(d[k]));
   d.utr = String(d.utr || '').replace(/\s+/g, '').slice(0, 60);   // any format: UTR, UPI ref no. or app transaction ID
@@ -165,6 +173,10 @@ function validate_(d) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '')) return 'Email address is not valid.';
   const teacher = d.role === 'Teacher';
   if (!d.institution || !d.department || (!teacher && !d.classYear)) return 'College, class and department are needed.';
+  if (d.collegeType !== 'In-house' && d.collegeType !== 'Outside') return 'Choose your college type.';
+  if (!teacher && (!d.studentId || d.studentId.length > 30)) {
+    return d.collegeType === 'In-house' ? 'Enter a valid Birla College Student ID.' : 'Enter a valid college roll number.';
+  }
   if (!teacher && (!d.guardianName || !phone.test(d.guardianPhone || ''))) return 'Parent or guardian name and mobile are needed.';
   if (d.paymentMode !== 'online' && d.paymentMode !== 'cash') return 'Choose a payment method.';
   if (d.paymentMode === 'online') {
@@ -319,6 +331,18 @@ function countTrip_(sheet) {
   const rows = sheet.getLastRow() - 1;
   if (rows <= 0) return 0;
   return sheet.getRange(2, HEADERS.indexOf('Trip') + 1, rows, 1).getValues().filter(r => r[0] === 'Yes').length;
+}
+
+function birlaStudentIdUsed_(sheet, studentId) {
+  const rows = sheet.getLastRow() - 1;
+  if (rows <= 0) return false;
+  const typeCol = HEADERS.indexOf('In-house / Outside') + 1;
+  const idCol = HEADERS.indexOf('Student ID') + 1;
+  // Older numeric cells may have dropped leading zeros.
+  const key = value => FMT.upper(value).replace(/\s+/g, '').replace(/^0+(?=\d+$)/, '');
+  const wanted = key(studentId);
+  return sheet.getRange(2, typeCol, rows, idCol - typeCol + 1).getValues()
+    .some(row => row[0] === 'In-house' && key(row[idCol - typeCol]) === wanted);
 }
 
 function utrUsed_(sheet, utr) {
