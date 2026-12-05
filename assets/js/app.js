@@ -39,7 +39,7 @@
   if (cfg.trip.mapUrl) { const a = $("#mapLink"); a.href = cfg.trip.mapUrl; a.hidden = false; }
 
   // logo for the PDFs (same-origin file)
-  fetch("assets/img/bkbc-logo.jpg").then(r => r.blob()).then(b => new Promise(res => {
+  const logoReady = fetch("assets/img/bkbc-logo.jpg").then(r => r.blob()).then(b => new Promise(res => {
     const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b);
   })).then(toGray).then(u => logoDataUrl = u).catch(() => {});
   function toGray(url) {
@@ -283,7 +283,8 @@
       programmes: { course: isCourse(), trip: true }, amount: total(),
       guardianName: teacher ? "" : FMT.name(val("guardianName")), guardianPhone: teacher ? "" : FMT.digits(val("guardianPhone")), medical: FMT.sentence(val("medical")),
       paymentMode: form.paymentMode.value,
-      utr: online ? val("utr").replace(/\s+/g, "") : "",   // any format: UTR, UPI ref no. or app transaction ID payerName: online ? FMT.name(val("payerName")) : "",
+      utr: online ? val("utr").replace(/\s+/g, "") : "",   // any format: UTR, UPI ref no. or app transaction ID
+      payerName: online ? FMT.name(val("payerName")) : "",
       screenshotName: "", submittedAt: nowText(), test: TEST
     };
     const submitBtn = $("#submitBtn");
@@ -350,7 +351,7 @@
       : "You can close this window after downloading.";
   }
   function finish(data) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(Object.assign({}, data, { screenshotImage: null }))); } catch (_) {}
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(Object.assign({}, data, { screenshotImage: null, ackSaved: false }))); } catch (_) {}
     makeDocs(data);
     const consent = needsConsent(data);
     got = { ack: false, consent: true };      // the consent form is inside the acknowledgement PDF
@@ -381,11 +382,26 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !allGot()) e.preventDefault(); });
 
   /* ---------- keep a copy of the acknowledgement PDF in Google Drive, next to the payment screenshot ---------- */
-  function saveAckToDrive(data) {
+  // Tried up to 4 times. If it still fails (phone offline, tab closed), the copy kept on this device
+  // is marked ackSaved: false and is sent again the next time the site is opened on it.
+  async function saveAckToDrive(data, doc) {
     if (TEST) return;
+    let b64;
+    try { b64 = (doc || docs.ack).output("datauristring").split(",")[1]; } catch (_) { return; }
+    const body = JSON.stringify({ action: "ack", id: data.id, file: { data: b64 } });
+    for (let i = 0; i < 4; i++) {
+      try {
+        const out = await fetch(cfg.appsScriptUrl, { method: "POST", body }).then(r => r.json());
+        if (out.ok) { markAckSaved(data.id); return; }
+        if (out.error === "Not found.") return;
+      } catch (_) {}
+      await new Promise(r => setTimeout(r, 3000 * (i + 1)));
+    }
+  }
+  function markAckSaved(id) {
     try {
-      const b64 = docs.ack.output("datauristring").split(",")[1];
-      fetch(cfg.appsScriptUrl, { method: "POST", body: JSON.stringify({ action: "ack", id: data.id, file: { data: b64 } }) }).catch(() => {});
+      const prev = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (prev && prev.id === id) { prev.ackSaved = true; localStorage.setItem(STORE_KEY, JSON.stringify(prev)); }
     } catch (_) {}
   }
 
@@ -419,6 +435,12 @@
     $("#prevConsentWrap").hidden = true;   // the consent form is inside the acknowledgement PDF
     const pg = groupFor(prev);
     if (pg && pg.url && prev.paymentMode === "online") { $("#prevWa").href = pg.url; $("#prevWaWrap").hidden = false; }
+    // the Drive copy did not get through last time: send it again (the server ignores it if it already has one)
+    if (prev.ackSaved === false && !TEST) logoReady.then(() => {
+      const doc = window.buildAcknowledgement(prev, logoDataUrl);
+      if (needsConsent(prev)) window.buildConsentForm(prev, logoDataUrl, doc);
+      saveAckToDrive(prev, doc);
+    }).catch(() => {});
   }
   showPrevious();
   update();
