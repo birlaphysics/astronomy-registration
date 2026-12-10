@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612051300">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210-star-party">
 </head>
 <body>
 
@@ -42,8 +42,8 @@
     <h1>Look up. Learn the sky.</h1>
     <p class="lead">An <strong>Astronomy Course</strong> open to all students and teachers, and the <strong>Star Party Near Tansa</strong>: start your New Year amongst the stars, tentatively on 9th January, 2027. B. K. Birla College students earn <b>2 credits</b>, added directly to their marksheet. The course includes the Star Party. <b>Registrations are now open for both.</b> The Astronomy Course has already begun, and seats are filling fast. Register soon so you don’t miss more of the course.</p>
     <div class="hero-cards">
-      <a href="#course" class="hero-pill combo"><span class="pill-icon">&#9733;</span><span><b>Astronomy Course (incl. Star Party)</b><small>&#8377;<span data-fee="course"></span> &middot; 2 credits for BKBCK students &middot; Registrations open</small></span></a>
-      <a href="#trip" class="hero-pill"><span class="pill-icon">&#10022;</span><span><b>Star Party only</b><small>&#8377;<span data-fee="trip"></span> &middot; Registrations open</small></span></a>
+      <a href="#course" class="hero-pill combo"><span class="pill-icon">&#9733;</span><span><b>Astronomy Course (incl. Star Party)</b><small>&#8377;<span data-fee="course"></span> &middot; 2 credits for BKBCK students &middot; Closes <time datetime="2026-12-19">19 December 2026</time></small></span></a>
+      <a href="#trip" class="hero-pill"><span class="pill-icon">&#10022;</span><span><b>Star Party only</b><small>&#8377;<span data-fee="trip"></span> &middot; Closes <time datetime="2026-12-26">26 December 2026</time></small></span></a>
     </div>
     <a href="#register" class="btn btn-gold">Register now</a>
   </div>
@@ -64,6 +64,7 @@
     <p class="kicker">Programme 1</p>
     <h2 data-text="course.title">Astronomy Course</h2>
     <p class="section-lead">A beginner-friendly course that takes you from <em>"why do the stars move?"</em> to setting up a telescope and finding galaxies on your own. No prior astronomy is needed: Class 10 maths is enough, and every calculation has a worked example.</p>
+    <p class="deadline-notice"><b>Astronomy Course registration closes <time datetime="2026-12-19">19 December 2026</time>.</b> Seats are filling fast. <a href="#register">Register now</a> to catch the upcoming sessions.</p>
 
     <div class="facts">
       <div><span>Course Instructor</span><b>Mr. Vaibhav Yenare<br><small style="font-weight:500">Asst. Prof., Department of Physics, B. K. Birla College</small></b></div>
@@ -139,10 +140,17 @@
 <!-- trip -->
 <section class="section section-dark" id="trip">
   <div class="wrap">
-    <p class="kicker">Programme 2</p>
-    <h2 data-text="trip.title">Star Party Near Tansa</h2>
-    <p class="section-lead"><b>Start your New Year amongst the stars!</b> An afternoon at Tansa Dam, dinner (included), then a night under a dark sky far from city lights, with telescopes, binoculars and a guided tour of the winter sky.</p>
-    <div class="soon-banner"><b>Tentative date: 9th January, 2027, near Tansa Dam.</b> Seats are limited, so register soon before they fill up! Registrations are open: join the Star Party on its own, or get it included with the Astronomy Course.</div>
+    <div class="trip-intro">
+      <div>
+        <p class="kicker">Programme 2</p>
+        <h2 data-text="trip.title">Star Party Near Tansa</h2>
+        <p class="section-lead">Visit Tansa Dam, enjoy evening snacks and dinner, then spend the night stargazing with professional astronomers. There’ll be games and a sing-along, so bring your guitar or a favourite game.</p>
+        <p class="deadline-notice"><b>Star Party-only registration closes <time datetime="2026-12-26">26 December 2026</time>.</b> Seats are filling fast. <a href="#register">Register now</a>.</p>
+      </div>
+      <figure class="trip-art">
+        <img src="assets/img/star-party-telescope.webp" width="1600" height="640" alt="Illustration of students taking turns at a telescope by Tansa Dam at night" loading="lazy" decoding="async">
+      </figure>
+    </div>
 
     <div class="facts facts-dark">
       <div><span>Date</span><b data-text="trip.date"></b></div>
@@ -193,9 +201,9 @@
     <p class="kicker">Fees</p>
     <h2>Choose your option</h2>
     <div class="price-grid">
-      <div class="price featured"><span class="tag">Registrations open</span><h4>Astronomy Course (incl. Star Party)</h4><p class="amount">&#8377;<span data-fee="course"></span></p>
+      <div class="price featured"><span class="tag">Closes <time datetime="2026-12-19">19 December 2026</time></span><h4>Astronomy Course (incl. Star Party)</h4><p class="amount">&#8377;<span data-fee="course"></span></p>
         <ul class="price-list"><li>Full course: lectures, notes, assignments and observing nights</li><li><b>Star Party included</b> (tentatively 9th January, 2027)</li><li><b>2 credits</b> for B. K. Birla College students, reflected directly on the marksheet</li><li>Certificate after attending the lectures and appearing for the exam</li></ul></div>
-      <div class="price"><span class="tag">Registrations open</span><h4>Star Party only</h4><p class="amount">&#8377;<span data-fee="trip"></span></p>
+      <div class="price"><span class="tag">Closes <time datetime="2026-12-26">26 December 2026</time></span><h4>Star Party only</h4><p class="amount">&#8377;<span data-fee="trip"></span></p>
         <ul class="price-list"><li>Visit to Tansa Dam, evening snacks and <b>dinner included</b></li><li>Stargazing with professional astronomers</li><li>Astronomy quiz, night games and music</li></ul></div>
     </div>
     <div class="pay-ways">
@@ -248,11 +256,11 @@
         <div class="choice-grid">
           <label class="choice">
             <input type="radio" name="programme" value="course" id="optCourse">
-            <span class="choice-card"><b>Astronomy Course (incl. Star Party)</b><small>&#8377;<span data-fee="course"></span> &middot; 2 credits for BKBCK students &middot; Registrations open</small></span>
+            <span class="choice-card"><b>Astronomy Course (incl. Star Party)</b><small>&#8377;<span data-fee="course"></span> &middot; 2 credits for BKBCK students</small><span class="registration-deadline">Closes <time datetime="2026-12-19">19 December 2026</time></span></span>
           </label>
           <label class="choice" id="tripChoice">
             <input type="radio" name="programme" value="trip" id="optTrip">
-            <span class="choice-card"><b>Star Party only</b><small id="tripChoiceNote">&#8377;<span data-fee="trip"></span> &middot; limited seats</small></span>
+            <span class="choice-card"><b>Star Party only</b><small id="tripChoiceNote">&#8377;<span data-fee="trip"></span> &middot; Seats are filling fast</small><span class="registration-deadline">Closes <time datetime="2026-12-26">26 December 2026</time></span></span>
           </label>
         </div>
         <p class="total-line">Total fee: <b>&#8377;<span id="totalAmount">0</span></b> <span id="comboNote" hidden>(Star Party included)</span></p>
