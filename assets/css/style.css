@@ -141,6 +141,51 @@ h3.sub { font-size: 22px; margin: 40px 0 18px; color: var(--indigo); }
 .trip-intro .section-lead { margin-bottom: 16px; }
 .trip-art { margin: 0; overflow: hidden; border: 1px solid rgba(245,184,69,.4); border-radius: var(--radius); background: var(--night); }
 .trip-art img { width: 100%; height: auto; aspect-ratio: 1.75; object-fit: cover; object-position: right center; }
+#previous-visit { scroll-margin-top: 85px; }
+#previous-visit-heading { margin-bottom: 4px; }
+.visit-gallery { max-width: 760px; }
+.visit-gallery__hint { margin: 0 0 12px; }
+.visit-gallery__slide { margin: 0; }
+.visit-gallery [hidden] { display: none; }
+.visit-gallery__photo {
+  display: block;
+  height: clamp(250px, 56vw, 450px);
+  overflow: hidden;
+  border: 1px solid rgba(245, 184, 69, .45);
+  border-radius: var(--radius);
+  background: #050816;
+  cursor: zoom-in;
+}
+.visit-gallery__photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.visit-gallery__slide figcaption { margin: 8px 0; }
+.visit-gallery__controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.visit-gallery__buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.visit-gallery button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #747da3;
+  border-radius: 8px;
+  background: var(--indigo-deep);
+  color: #fff;
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+.visit-gallery button:hover { background: var(--indigo); }
+.visit-gallery :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.visit-gallery__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.visit-gallery__viewer {
+  box-sizing: border-box;
+  width: min(94vw, 1100px);
+  max-height: 94dvh;
+  padding: 12px;
+  border: 1px solid #747da3;
+  border-radius: var(--radius);
+  background: var(--night);
+  color: #fff;
+}
+.visit-gallery__viewer::backdrop { background: rgba(0, 0, 0, .85); }
+.visit-gallery__viewer form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.visit-gallery__viewer img { display: block; width: 100%; max-height: calc(94dvh - 80px); object-fit: contain; }
 .deadline-notice { margin: 0 0 22px; padding: 12px 15px; border-left: 4px solid var(--gold); border-radius: 8px; background: #fff4d8; color: var(--indigo-deep); }
 .deadline-notice a { color: #00535c; font-weight: 700; }
 .trip-intro .deadline-notice { margin-bottom: 0; }
